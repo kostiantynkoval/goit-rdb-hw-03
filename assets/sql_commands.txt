@@ -1,0 +1,36 @@
+﻿-- 1. Напишіть SQL команду, за допомогою якої можна:
+-- * вибрати всі стовпчики (За допомогою wildcard “*”) з таблиці products;
+
+select * from app1.products;
+
+-- * вибрати тільки стовпчики name, phone з таблиці shippers
+
+select shippers.name, shippers.phone from app1.shippers;
+
+-- 2. Напишіть SQL команду, за допомогою якої можна знайти середнє, максимальне та мінімальне значення стовпчика price таблички products
+
+select format(avg(products.price), 2) as avg_price, max(products.price) as max_price, min(products.price) as max_price from app1.products;
+
+-- 3. Напишіть SQL команду, за допомогою якої можна обрати унікальні значення колонок category_id та price таблиці products.
+
+select distinct products.category_id, products.price
+from app1.products;
+
+-- Оберіть порядок виведення на екран за спаданням значення price та виберіть тільки 10 рядків
+
+select distinct products.category_id, products.price
+from app1.products
+order by products.price desc
+limit 10;
+
+-- 4. Напишіть SQL команду, за допомогою якої можна знайти кількість продуктів (рядків), які знаходиться в цінових межах від 20 до 100
+
+select count(*)
+from app1.products
+where products.price >= 20 and products.price <= 100;
+
+-- 5. Напишіть SQL команду, за допомогою якої можна знайти кількість продуктів (рядків) та середню ціну (price) у кожного постачальника (supplier_id)
+
+select products.supplier_id, count(products.id) as assortiment_count, format(avg(products.price), 2) as avg_price
+from app1.products
+group by products.supplier_id;

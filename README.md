@@ -17,3 +17,5 @@
    ![prices_from_20_to_100](assets/p4_rows_count_where_prices_from_20_to_100.png)
 5. Напишіть SQL команду, за допомогою якої можна знайти кількість продуктів (рядків) та середню ціну (price) у кожного постачальника (supplier_id).
    ![assortiment_by_supplier_avg_price](assets/p5_assortiment_by_supplier_avg_price.png)
+
+### Please check the full SQL commands list in [SQL Commands List Text](assets/sql_commands.txt) and [SQL Commands List PDF](assets/sql_commands.pdf)
